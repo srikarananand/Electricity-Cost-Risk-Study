@@ -90,13 +90,13 @@ document.getElementById('kpis').innerHTML=[
  [f1(flat['MAPE_%'])+'%','typical absolute error of the best rule, two years out'],
  [D.pooled+'%','90th-percentile overrun of the flat escalator: the pooled contingency floor'],
  [f1(S[0]['p90_overrun'])+'%','highest state-level P90 overrun ('+S[0].state+')']].map(a=>`<div class="kpi"><b>${a[0]}</b><span>${a[1]}</span></div>`).join('');
-const top=S.slice(0,5).map(s=>s.state).join(', ');
+const topStates=S.slice(0,5).map(s=>s.state).join(', ');
 const Yd=D.years,y22=Yd.find(r=>r.year==2022),y23=Yd.find(r=>r.year==2023),worst=Math.max(...S.map(s=>s.worst));
 const hi5=S.slice(0,5),cMin=Math.min(...hi5.map(s=>s['contingency_%'])),cMax=Math.max(...hi5.map(s=>s['contingency_%']));
 document.getElementById('s-comp').textContent=`Carrying last year's rate forward misses by more than 5% in ${f1(hold['overrun_gt5_%_of_cases'])}% of state-years, and in the 2022–23 price shock single-state misses reached ${f1(worst)}%. Finance has no view of which states are most exposed or how much contingency to hold.`;
 document.getElementById('recs').innerHTML=[
  `<b>Stop budgeting at last year's rate; use EIA's regional outlook as the base case.</b> Even a flat escalator cuts overruns above 5% from ${f1(hold['overrun_gt5_%_of_cases'])}% to ${f1(flat['overrun_gt5_%_of_cases'])}% of cases, and the outlook shows where a flat 3% is wrong (East North Central, Mid-Atlantic and South Atlantic are forecast above it; Mountain below it). The outlook itself could not be backtested, so the contingency below is what protects the budget.`,
- `<b>Hold contingency of at least ${D.pooled}% everywhere, and ${f1(cMin)}–${f1(cMax)}% in ${top}.</b> This is the 90th-percentile historical overrun, not a rule of thumb.`,
+ `<b>Hold contingency of at least ${D.pooled}% everywhere, and ${f1(cMin)}–${f1(cMax)}% in ${topStates}.</b> This is the 90th-percentile historical overrun, not a rule of thumb.`,
  `<b>Focus site-level review on the five highest-risk states first.</b> Tariff checks, hedging or contract options are worth most where overruns have been largest.`,
  `<b>Re-run on each new EIA outlook</b> and flag any state whose year-to-date price runs 5% above the base case.`].map(t=>`<li>${t}</li>`).join('');
 document.getElementById('steps').innerHTML='<tr><th class="l">When</th><th class="l">Action</th><th class="l">Owner</th></tr>'+[
@@ -109,7 +109,7 @@ document.getElementById('imp2').textContent=D.pooled+'%';
 document.getElementById('imp3').textContent=money(1e7*D.pooled/100)+' on that budget';
 document.getElementById('h-rules').textContent=`Carrying last year's rate forward misses by more than 5% in ${f1(hold['overrun_gt5_%_of_cases'])}% of cases; a flat +3% rule cuts that to ${f1(flat['overrun_gt5_%_of_cases'])}%`;
 document.getElementById('h-years').textContent=`Overruns are a shock-year problem: the 2022–23 spike averaged +${f1(y22.mean)}% and +${f1(y23.mean)}%, while most other years came in under budget`;
-document.getElementById('h-states').textContent=`${top} carry the highest overrun risk and warrant ${f1(cMin)}–${f1(cMax)}% contingency; most other states can use about ${D.pooled}%`;
+document.getElementById('h-states').textContent=`${topStates} carry the highest overrun risk and warrant ${f1(cMin)}–${f1(cMax)}% contingency; most other states can use about ${D.pooled}%`;
 function bars(id,items,max,fmt,color){const w=900,h=items.length*34+10;let s=`<svg viewBox="0 0 ${w} ${h}" width="100%" role="img">`;
  items.forEach((it,i)=>{const y=i*34+6,bw=(it.v/max)*520;s+=`<text x="0" y="${y+16}">${it.l}</text><rect x="210" y="${y}" width="${bw}" height="22" rx="3" fill="${color}"/><text x="${216+bw}" y="${y+16}" style="fill:#14213d">${fmt(it.v)}</text>`});
  document.getElementById(id).innerHTML=s+'</svg>'}
