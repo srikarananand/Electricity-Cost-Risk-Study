@@ -2,7 +2,7 @@
 
 **A state-level cost-risk study for multi-site operators.** Built on U.S. EIA retail electricity prices (2005–2025) and the EIA Short-Term Energy Outlook.
 
-**Where this started:** the EIA research assistant from my Research Analyst internship at the Hamm Institute for American Energy at Oklahoma State University (2025). I redesigned it from a chat assistant into this backtested cost-risk study.
+**Where this started:** the EIA research assistant. The idea came from my Research Analyst internship at the Hamm Institute for American Energy at Oklahoma State University (2025). I built the assistant as a course project for Agentic AI Systems at Oklahoma State (April 2026), then redesigned it from a chat assistant into this backtested cost-risk study.
 
 **Read the report:** `docs/index.html` (static page with a portfolio calculator; no server needed).
 
