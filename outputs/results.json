@@ -1,0 +1,65 @@
+{
+ "scorecard": {
+  "Flat +3%/yr escalator": {
+   "MAPE_%": 6.05,
+   "bias_%": -1.86,
+   "overrun_gt5_%_of_cases": 12.62,
+   "P90_overrun_%": 6.93,
+   "worst_overrun_%": 44.48
+  },
+  "Hold last actual": {
+   "MAPE_%": 6.71,
+   "bias_%": 4.11,
+   "overrun_gt5_%_of_cases": 41.67,
+   "P90_overrun_%": 13.44,
+   "worst_overrun_%": 53.28
+  },
+  "National 3-yr trend": {
+   "MAPE_%": 6.55,
+   "bias_%": 0.81,
+   "overrun_gt5_%_of_cases": 25.86,
+   "P90_overrun_%": 10.34,
+   "worst_overrun_%": 48.23
+  },
+  "State 3-yr trend": {
+   "MAPE_%": 7.35,
+   "bias_%": 0.1,
+   "overrun_gt5_%_of_cases": 22.3,
+   "P90_overrun_%": 12.11,
+   "worst_overrun_%": 52.89
+  }
+ },
+ "scorecard_ex_2021_23": {
+  "Flat +3%/yr escalator": {
+   "MAPE_%": 5.69,
+   "bias_%": -3.13,
+   "overrun_gt5_%_of_cases": 7.69,
+   "P90_overrun_%": 4.42,
+   "worst_overrun_%": 39.58
+  },
+  "Hold last actual": {
+   "MAPE_%": 5.78,
+   "bias_%": 2.77,
+   "overrun_gt5_%_of_cases": 36.95,
+   "P90_overrun_%": 10.78,
+   "worst_overrun_%": 48.08
+  },
+  "National 3-yr trend": {
+   "MAPE_%": 5.81,
+   "bias_%": -0.93,
+   "overrun_gt5_%_of_cases": 19.61,
+   "P90_overrun_%": 7.53,
+   "worst_overrun_%": 41.2
+  },
+  "State 3-yr trend": {
+   "MAPE_%": 6.63,
+   "bias_%": -1.81,
+   "overrun_gt5_%_of_cases": 15.38,
+   "P90_overrun_%": 7.51,
+   "worst_overrun_%": 50.55
+  }
+ },
+ "pooled_p90_flat3": 6.925971591834848,
+ "n_states": 51,
+ "n_cases": 816
+}

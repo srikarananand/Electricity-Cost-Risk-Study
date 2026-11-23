@@ -1,0 +1,5 @@
+method,MAPE_%,bias_%,overrun_gt5_%_of_cases,P90_overrun_%,worst_overrun_%
+Flat +3%/yr escalator,5.69,-3.13,7.69,4.42,39.58
+Hold last actual,5.78,2.77,36.95,10.78,48.08
+National 3-yr trend,5.81,-0.93,19.61,7.53,41.2
+State 3-yr trend,6.63,-1.81,15.38,7.51,50.55

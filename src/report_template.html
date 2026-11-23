@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where Will the Electricity Budget Break? A State-Level Cost-Risk Study</title>
+<style>
+:root{--ink:#14213d;--mut:#5b6577;--line:#dfe3ea;--bg:#f6f7f9;--card:#fff;--acc:#1f5fbf;--warn:#b4391f;--ok:#2a7a4b}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:980px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px}h2{font-size:21px;margin:44px 0 6px;padding-top:14px;border-top:2px solid var(--ink)}h3{font-size:16px;margin:22px 0 4px}
+.sub{color:var(--mut);margin:0 0 18px}.tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:14px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px}.kpi b{display:block;font-size:30px;line-height:1.1}.kpi span{font-size:13px;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child,th.l,td.l{text-align:left}th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);background:#fafbfc;position:sticky;top:0}
+.scroll{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+.bar{display:inline-block;height:8px;background:var(--warn);border-radius:2px;vertical-align:middle;margin-right:6px}
+.note{font-size:13px;color:var(--mut)}.callout{border-left:4px solid var(--acc);background:#eef3fb;padding:10px 14px;margin:14px 0;border-radius:0 6px 6px 0}
+input,select,button{font:inherit;padding:7px 9px;border:1px solid #c5ccd8;border-radius:6px;background:#fff}button{background:var(--acc);color:#fff;border-color:var(--acc);cursor:pointer}button.g{background:#fff;color:var(--ink);border-color:#c5ccd8}
+.k{display:inline-block;min-width:104px;font-weight:700;color:var(--acc);text-transform:uppercase;font-size:12px;letter-spacing:.06em}.scr p{margin:6px 0}.exh{font-weight:700;font-size:14px;margin:18px 0 6px}.src{font-size:12px;color:var(--mut);margin:6px 0 14px}ol.rec{padding-left:22px}ol.rec li{margin:8px 0}.row{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:8px;margin:6px 0;align-items:center}
+.lbl{font-size:12px;color:var(--mut)}svg text{font:12px -apple-system,Segoe UI,sans-serif;fill:#5b6577}
+ul{padding-left:20px}li{margin:3px 0}code{background:#eef0f4;padding:1px 5px;border-radius:4px;font-size:13px}
+@media(max-width:640px){.row{grid-template-columns:1fr 1fr}}
+</style></head><body><main>
+<div class="tag">Business analytics case study · Energy cost risk</div>
+<h1>Where Will the Electricity Budget Break?</h1>
+<p class="sub">A state-level cost-risk study for multi-site operators, built on U.S. EIA data (2005–2025) and the EIA Short-Term Energy Outlook.</p>
+
+<h2 id="h-exec">Executive summary</h2>
+<div class="card scr">
+<p><span class="k">Situation</span> Multi-site operators set electricity budgets site by site, usually by carrying last year's rate forward or adding a flat 3%.</p>
+<p><span class="k">Complication</span> <span id="s-comp"></span></p>
+<p><span class="k">Resolution</span> Budget from a regional forecast, hold contingency sized to observed risk, and concentrate review effort on the few states where the budget is most likely to break.</p>
+</div>
+<div class="kpis" id="kpis"></div>
+<h3>Recommendations</h3>
+<ol class="rec" id="recs"></ol>
+<h3>Next steps</h3>
+<div class="scroll"><table id="steps"></table></div>
+<p class="note">Illustrative impact: on a $10M annual electricity budget, the average under-budgeting from carrying the last rate forward is about <b id="imp1"></b> a year, and a <b id="imp2"></b> contingency floor is <b id="imp3"></b>. Actual impact depends on each site's tariff.</p>
+
+<h2 id="h-rules"></h2>
+<p>Each rule set a budget two years ahead for every state and year from 2010 to 2025 (816 cases per rule), using only data available at that time. <i>Overrun</i> means the actual price came in above budget.</p>
+<div class="exh">Exhibit 1 · Share of state-years where the budget was too low by more than 5%, by budgeting rule</div><div class="card"><div id="c1"></div></div>
+<div class="exh">Exhibit 2 · Backtest scorecard, 51 states × 16 budget years (2010–2025), budget set two years ahead</div><div class="scroll"><table id="t1"></table></div>
+<p class="src">Source: U.S. EIA Electric Power Monthly; analysis in this repository. Rules: <b>Hold last actual</b> uses the latest full-year price. <b>Flat +3%/yr</b> grows it 3% a year. <b>National 3-yr trend</b> and <b>State 3-yr trend</b> extend the last three years' growth. MAPE is mean absolute percentage error; bias is mean (actual − budget)/budget, so a positive number means under-budgeting.</p>
+<div class="callout"><b>So what:</b> carrying last year's rate forward under-budgets by about 4% on average and misses by more than 5% in roughly 4 cases in 10. A flat escalator is the best of the four, but it still fails in shock years.</div>
+
+<h2 id="h-years"></h2>
+<p></p>
+<div class="exh">Exhibit 3 · Miss of the flat +3% budget by year: average across states and worst single state (%)</div><div class="card"><div id="c2"></div></div><p class="src">Source: U.S. EIA Electric Power Monthly, commercial average retail price; analysis in this repository</p>
+<div class="callout"><b>So what:</b> in most years the flat escalator was slightly generous, so contingency should be sized for shock years, not the average year.</div>
+
+<h2 id="h-states"></h2>
+<p class="note"><b>Base case</b> = state 2025 actual price × (EIA STEO regional forecast 2027 ÷ 2025). <b>Contingency</b> = the state's 90th-percentile historical overrun under the flat-escalator rule, floored at the pooled 51-state figure because a single state has only 16 observations. <b>High case</b> = base × (1 + contingency).</p>
+<div class="exh">Exhibit 4 · 2027 base case, overrun risk and contingency by state (click a header to sort)</div><div class="scroll"><table id="t2"></table></div><p class="src">Source: U.S. EIA retail sales and Short-Term Energy Outlook (regional forecast); analysis in this repository</p>
+<p class="note">Prices are commercial-sector averages in ¢/kWh. Click a column header to sort. "STEO vs flat 3%" shows where the regional forecast disagrees with the flat rule: positive means the forecast is higher, so a flat escalator would under-budget.</p>
+
+<h2>Size your own portfolio: the 2027 base case and contingency by site</h2>
+<div class="exh">Exhibit 5 · Portfolio calculator (runs in your browser)</div>
+<div class="card">
+<p class="note" style="margin-top:0">Enter each site's state and annual consumption. Leave the rate blank to use the state's 2025 commercial average. Everything runs in your browser; nothing is sent anywhere.</p>
+<div id="sites"></div>
+<p><button onclick="addSite()" class="g">+ Add site</button> <button onclick="calc()">Calculate</button> <button class="g" onclick="demo()">Load example</button></p>
+<div id="calcout"></div></div>
+
+
+<h2>What the analysis does not cover: assumptions and limits</h2>
+<ul>
+<li><b>Price only.</b> This is the commercial-sector average retail price, not a site's bill. Demand charges, riders, taxes, contracts and hedges are not modeled. Use the calculator's rate override for a known tariff.</li>
+<li><b>Consumption held constant.</b> Budget variance from volume (weather, occupancy, efficiency) is out of scope.</li>
+<li><b>Forecast not backtested.</b> The API only exposes the latest STEO vintage, so the STEO base case could not be scored against its own past forecasts. The contingency comes from backtesting the flat-escalator rule and is applied to the STEO base case as an assumption.</li>
+<li><b>Small samples per state.</b> Sixteen budget years per state; the pooled floor limits false precision but does not remove it.</li>
+<li><b>Regional forecast, state price.</b> STEO forecasts nine census divisions; each state gets its division's growth rate, so state-specific events are not captured. Pacific uses the contiguous and non-contiguous total, which is a blunt fit for Hawaii and Alaska.</li>
+<li><b>Annual data.</b> Averages of calendar-year prices hide intra-year swings that matter for monthly cash planning.</li>
+</ul>
+
+<h2>Appendix: a chat agent was the wrong tool for a budget decision</h2>
+<p>This project began as an AI chat agent that answered free-form questions about EIA data. It worked as a demo but did not support a decision: answers differed between runs, nothing was backtested, and a finance team cannot take a chat transcript into a budget review. The same data pipeline now feeds a fixed, tested analysis whose output can be audited. The original agent code is kept under <code>archive/agent/</code>.</p>
+
+<p class="note" style="margin-top:40px">Sources: U.S. Energy Information Administration, Electric Power Monthly retail sales (API v2, <code>electricity/retail-sales</code>), and Short-Term Energy Outlook (<code>steo</code>, series <code>ESCMU_*</code>). Data snapshot is in the repository with a SHA-256 checksum. Method details: <code>docs/METHODOLOGY.md</code>.</p>
+</main>
+<script>
+/*__DATA__*/
+const S=D.states, by=Object.fromEntries(S.map(s=>[s.state,s]));
+const f1=x=>x.toFixed(1), f2=x=>x.toFixed(2), money=x=>'$'+Math.round(x).toLocaleString();
+const sc=Object.fromEntries(D.score.map(r=>[r.method,r]));
+const flat=sc['Flat +3%/yr escalator'], hold=sc['Hold last actual'];
+document.getElementById('kpis').innerHTML=[
+ [f1(hold['overrun_gt5_%_of_cases'])+'%','of state-years where "hold last rate" missed by >5% (flat +3%: '+f1(flat['overrun_gt5_%_of_cases'])+'%)'],
+ [f1(flat['MAPE_%'])+'%','typical absolute error of the best rule, two years out'],
+ [D.pooled+'%','90th-percentile overrun of the flat escalator: the pooled contingency floor'],
+ [f1(S[0]['p90_overrun'])+'%','highest state-level P90 overrun ('+S[0].state+')']].map(a=>`<div class="kpi"><b>${a[0]}</b><span>${a[1]}</span></div>`).join('');
+const top=S.slice(0,5).map(s=>s.state).join(', ');
+const Yd=D.years,y22=Yd.find(r=>r.year==2022),y23=Yd.find(r=>r.year==2023),worst=Math.max(...S.map(s=>s.worst));
+const hi5=S.slice(0,5),cMin=Math.min(...hi5.map(s=>s['contingency_%'])),cMax=Math.max(...hi5.map(s=>s['contingency_%']));
+document.getElementById('s-comp').textContent=`Carrying last year's rate forward misses by more than 5% in ${f1(hold['overrun_gt5_%_of_cases'])}% of state-years, and in the 2022–23 price shock single-state misses reached ${f1(worst)}%. Finance has no view of which states are most exposed or how much contingency to hold.`;
+document.getElementById('recs').innerHTML=[
+ `<b>Stop budgeting at last year's rate; use EIA's regional outlook as the base case.</b> Even a flat escalator cuts overruns above 5% from ${f1(hold['overrun_gt5_%_of_cases'])}% to ${f1(flat['overrun_gt5_%_of_cases'])}% of cases, and the outlook shows where a flat 3% is wrong (East North Central, Mid-Atlantic and South Atlantic are forecast above it; Mountain below it). The outlook itself could not be backtested, so the contingency below is what protects the budget.`,
+ `<b>Hold contingency of at least ${D.pooled}% everywhere, and ${f1(cMin)}–${f1(cMax)}% in ${top}.</b> This is the 90th-percentile historical overrun, not a rule of thumb.`,
+ `<b>Focus site-level review on the five highest-risk states first.</b> Tariff checks, hedging or contract options are worth most where overruns have been largest.`,
+ `<b>Re-run on each new EIA outlook</b> and flag any state whose year-to-date price runs 5% above the base case.`].map(t=>`<li>${t}</li>`).join('');
+document.getElementById('steps').innerHTML='<tr><th class="l">When</th><th class="l">Action</th><th class="l">Owner</th></tr>'+[
+ ['Next 2 weeks','Load the portfolio into the calculator (Exhibit 5) and compare against the current budget','FP&A analyst'],
+ ['Next 30 days','Replace state averages with each site\'s actual tariff; add demand charges','FP&A with Facilities'],
+ ['Before budget lock','Agree contingency policy (floor and high-risk states) with Finance leadership','VP Finance'],
+ ['Each quarter','Refresh data (src/pull_eia.py) after the new EIA outlook and review flagged states','FP&A analyst']].map(r=>`<tr><td class="l">${r[0]}</td><td class="l">${r[1]}</td><td class="l">${r[2]}</td></tr>`).join('');
+document.getElementById('imp1').textContent=money(1e7*hold['bias_%']/100);
+document.getElementById('imp2').textContent=D.pooled+'%';
+document.getElementById('imp3').textContent=money(1e7*D.pooled/100)+' on that budget';
+document.getElementById('h-rules').textContent=`Carrying last year's rate forward misses by more than 5% in ${f1(hold['overrun_gt5_%_of_cases'])}% of cases; a flat +3% rule cuts that to ${f1(flat['overrun_gt5_%_of_cases'])}%`;
+document.getElementById('h-years').textContent=`Overruns are a shock-year problem: the 2022–23 spike averaged +${f1(y22.mean)}% and +${f1(y23.mean)}%, while most other years came in under budget`;
+document.getElementById('h-states').textContent=`${top} carry the highest overrun risk and warrant ${f1(cMin)}–${f1(cMax)}% contingency; most other states can use about ${D.pooled}%`;
+function bars(id,items,max,fmt,color){const w=900,h=items.length*34+10;let s=`<svg viewBox="0 0 ${w} ${h}" width="100%" role="img">`;
+ items.forEach((it,i)=>{const y=i*34+6,bw=(it.v/max)*520;s+=`<text x="0" y="${y+16}">${it.l}</text><rect x="210" y="${y}" width="${bw}" height="22" rx="3" fill="${color}"/><text x="${216+bw}" y="${y+16}" style="fill:#14213d">${fmt(it.v)}</text>`});
+ document.getElementById(id).innerHTML=s+'</svg>'}
+bars('c1',D.score.map(r=>({l:r.method,v:r['overrun_gt5_%_of_cases']})),50,v=>v.toFixed(1)+'% of cases overrun by >5%','#1f5fbf');
+document.getElementById('t1').innerHTML='<tr><th>Method</th><th>MAPE %</th><th>Bias %</th><th>Overrun &gt;5% (share of cases)</th><th>P90 overrun %</th><th>Worst overrun %</th></tr>'+D.score.map(r=>`<tr><td>${r.method}</td><td>${f2(r['MAPE_%'])}</td><td>${f2(r['bias_%'])}</td><td>${f1(r['overrun_gt5_%_of_cases'])}%</td><td>${f2(r['P90_overrun_%'])}</td><td>${f2(r['worst_overrun_%'])}</td></tr>`).join('');
+(function(){const Y=D.years,w=900,h=300,L=40,B=30,mx=50,mn=-10,X=i=>L+i*(w-L-10)/(Y.length-1),Yp=v=>(h-B)-(v-mn)/(mx-mn)*(h-B-10);
+ let s=`<svg viewBox="0 0 ${w} ${h}" width="100%" role="img">`;
+ [-10,0,10,20,30,40,50].forEach(v=>s+=`<line x1="${L}" x2="${w-10}" y1="${Yp(v)}" y2="${Yp(v)}" stroke="${v==0?'#14213d':'#e3e7ee'}"/><text x="2" y="${Yp(v)+4}">${v}%</text>`);
+ const bw=(w-L-10)/Y.length*0.38;
+ Y.forEach((r,i)=>{const x=X(i);s+=`<rect x="${x-bw-1}" y="${Math.min(Yp(0),Yp(r.mean))}" width="${bw}" height="${Math.abs(Yp(r.mean)-Yp(0))}" fill="#1f5fbf"/><rect x="${x+1}" y="${Yp(r.max)}" width="${bw}" height="${Yp(0)-Yp(r.max)}" fill="#b4391f"/><text x="${x-9}" y="${h-10}">${String(r.year).slice(2)}</text>`});
+ s+=`<rect x="${L+10}" y="4" width="10" height="10" fill="#1f5fbf"/><text x="${L+24}" y="13">Average miss, all states</text><rect x="${L+190}" y="4" width="10" height="10" fill="#b4391f"/><text x="${L+204}" y="13">Worst single state</text></svg>`;
+ document.getElementById('c2').innerHTML=s})();
+let sortK='p90_overrun',asc=false;
+const cols=[['state','State','l'],['division','Division','l'],['price_2025','2025 ¢/kWh'],['base_2027','2027 base ¢/kWh'],['steo_growth_%','STEO growth 25→27 %'],['gap','STEO vs flat 3% %'],['p90_overrun','P90 overrun %'],['worst','Worst miss %'],['contingency_%','Contingency %'],['high_case_2027','2027 high ¢/kWh']];
+S.forEach(s=>s.gap=(s.base_2027/s.flat3_2027-1)*100);
+function t2(){const rows=[...S].sort((a,b)=>{const x=a[sortK],y=b[sortK];return (typeof x==='string'?x.localeCompare(y):x-y)*(asc?1:-1)});
+ const mx=Math.max(...S.map(s=>s.p90_overrun));
+ document.getElementById('t2').innerHTML='<tr>'+cols.map(c=>`<th class="${c[2]||''}" style="cursor:pointer" onclick="srt('${c[0]}')">${c[1]}</th>`).join('')+'</tr>'+rows.map(s=>`<tr><td class="l"><b>${s.state}</b></td><td class="l">${s.division}</td><td>${f2(s.price_2025)}</td><td>${f2(s.base_2027)}</td><td>${f1(s['steo_growth_%'])}</td><td>${s.gap>0?'+':''}${f1(s.gap)}</td><td><span class="bar" style="width:${Math.max(0,s.p90_overrun)/mx*60}px"></span>${f1(s.p90_overrun)}</td><td>${f1(s.worst)}</td><td>${f1(s['contingency_%'])}</td><td>${f2(s.high_case_2027)}</td></tr>`).join('')}
+function srt(k){if(sortK===k)asc=!asc;else{sortK=k;asc=false}t2()}t2();
+const opts=S.map(s=>s.state).sort().map(s=>`<option>${s}</option>`).join('');
+function addSite(st,mwh,rate){const d=document.createElement('div');d.className='row';d.innerHTML=`<div><div class="lbl">State</div><select>${opts}</select></div><div><div class="lbl">Annual MWh</div><input type="number" min="0" value="${mwh||500}"></div><div><div class="lbl">Your rate ¢/kWh (optional)</div><input type="number" step="0.01" placeholder="state avg" value="${rate||''}"></div><button class="g" onclick="this.parentNode.remove()">Remove</button>`;if(st)d.querySelector('select').value=st;document.getElementById('sites').appendChild(d)}
+function demo(){document.getElementById('sites').innerHTML='';[['TX',1200],['CA',800],['NY',600],['FL',900],['IL',500]].forEach(a=>addSite(a[0],a[1]));calc()}
+function calc(){let rows='',tb=0,th=0,tf=0,t25=0;
+ document.querySelectorAll('#sites .row').forEach(r=>{const st=r.querySelector('select').value,mwh=+r.querySelectorAll('input')[0].value||0,own=parseFloat(r.querySelectorAll('input')[1].value),s=by[st];
+  const p0=isNaN(own)?s.price_2025:own,k=p0/s.price_2025,base=s.base_2027*k,hi=s.high_case_2027*k,fl=s.flat3_2027*k,u=mwh*10; // $ = MWh*1000kWh*¢/100
+  const c25=u*p0,cb=u*base,ch=u*hi,cf=u*fl;t25+=c25;tb+=cb;th+=ch;tf+=cf;
+  rows+=`<tr><td class="l">${st}</td><td>${mwh.toLocaleString()}</td><td>${f2(p0)}</td><td>${money(c25)}</td><td>${money(cb)}</td><td>${money(cf)}</td><td>${money(ch-cb)}</td><td>${money(ch)}</td></tr>`});
+ if(!rows){document.getElementById('calcout').innerHTML='<p class="note">Add at least one site.</p>';return}
+ document.getElementById('calcout').innerHTML=`<div class="scroll"><table><tr><th class="l">Site</th><th>MWh/yr</th><th>Rate ¢/kWh</th><th>2025 cost</th><th>2027 base</th><th>Flat +3%</th><th>Contingency</th><th>2027 high case</th></tr>${rows}<tr style="font-weight:700"><td class="l">Portfolio</td><td></td><td></td><td>${money(t25)}</td><td>${money(tb)}</td><td>${money(tf)}</td><td>${money(th-tb)}</td><td>${money(th)}</td></tr></table></div><p class="note">Contingency here is the sum of site-level amounts; it assumes states miss together. If misses were independent the portfolio figure would be lower, but 2022–23 showed regions moving together. Your own rate is scaled with the state's forecast growth.</p>`}
+addSite('TX',1000);addSite('CA',800);
+</script></body></html>
