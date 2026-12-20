@@ -6,6 +6,8 @@
 
 **Read the report:** `docs/index.html` (static page with a portfolio calculator; no server needed).
 
+**One-page decision memo for the CFO:** [`docs/decision-memo.md`](docs/decision-memo.md).
+
 ## The answer
 
 Stop budgeting at last year's rate. Use EIA's regional outlook as the base case, hold at least 6.9% contingency everywhere and 14–30% in the five highest-risk states (HI, RI, DC, NV, CA), and focus site-level review on those states first.
